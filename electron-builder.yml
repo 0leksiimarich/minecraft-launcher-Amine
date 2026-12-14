@@ -1,0 +1,34 @@
+appId: com.amine.launcher
+productName: Amine
+directories:
+  buildResources: build
+  output: dist
+files:
+  - '!**/.vscode/*'
+  - '!src/*'
+  - '!electron.vite.config.{js,ts,mjs,cjs}'
+  - '!vitest.config.{js,ts,mjs,cjs}'
+  - '!eslint.config.mjs'
+  - '!postcss.config.{js,cjs,mjs}'
+  - '!{.prettierrc.json,.prettierignore,.eslintignore}'
+  - '!{tsconfig.json,tsconfig.node.json,tsconfig.web.json}'
+  - '!{README.md,CHANGELOG.md}'
+  - '!{.env,.env.*,.npmrc,pnpm-lock.yaml}'
+  - '!coverage/*'
+asar: true
+win:
+  target:
+    - nsis
+mac:
+  target:
+    - dmg
+  category: public.app-category.games
+linux:
+  target:
+    - AppImage
+    - deb
+  category: Game
+  maintainer: Amine
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
